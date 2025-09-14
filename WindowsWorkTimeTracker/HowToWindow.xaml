@@ -1,0 +1,53 @@
+﻿<Window x:Class="WindowsWorkTimeTracker.HowToWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WindowsWorkTimeTracker"
+        mc:Ignorable="d"
+        WindowStartupLocation="CenterOwner"
+        Title="WindowsWorkTimeTracker How-to-use" Height="450" Width="500" MinHeight="200" MinWidth="300">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" Margin="10">
+        <StackPanel Margin="0,0,10,0">
+            <TextBlock TextWrapping="Wrap">
+            WindowsWorkTimeTracker (WWTT) helps you keep track of your daily working hours when working at a Windows computer. 
+            Once started, the application keeps track of meaningful events like when you lock or suspend Windows and resume the session later.
+            </TextBlock>
+            <TextBlock TextWrapping="Wrap" Margin="0,10,0,0">
+            <Bold>Calculate working time for a particular day</Bold><LineBreak/>
+            WWTT automatically recalculates the working time for the selected date in the "Calculate time sum" section in the main window when 
+            you chose a different date or when new events are registered. If no events have been recorded for the selected date, the time sum is zero.
+            </TextBlock>
+            <TextBlock TextWrapping="Wrap" Margin="0,10,0,0">
+            <Bold>How does WWTT calculate the working time?</Bold><LineBreak/>
+            WWTT looks at the recorded events of the selected day in chronological order and starts evaluating pairs of events where the first event of the pair
+            represents the beginning and the second event represents the end of a work segment. If the order of events does not fit this alternating pattern,
+                those events that do not fit the pattern are ignored and are displayed in the info box under the output of the time summation.
+            </TextBlock>
+            <TextBlock TextWrapping="Wrap" Margin="0,10,0,0">
+            <Bold>Deleting events</Bold><LineBreak/>
+            You can manually delete events from the recorded events list. 
+                To delete an event, select it in the list in the main window and click the "Delete selected event" button.                
+            </TextBlock>
+            <TextBlock TextWrapping="Wrap" Margin="0,10,0,0">
+            <Bold>Adding events</Bold><LineBreak/>            
+                To manually add an event, select the desired event type, date and time in the "Manually register new event" section of the main window and click the "Register event" button.
+            </TextBlock>
+            <TextBlock TextWrapping="Wrap" Margin="0,10,0,0">
+            <Bold>Where does WWTT store the events list?</Bold><LineBreak/>            
+                The list of recorded events is by default stored in the EventJournal.xml file in the application folder. 
+                You can change the file path to a different file name/location through the settings dialog.
+            </TextBlock>
+            <TextBlock TextWrapping="Wrap" Margin="0,10,0,0">
+            <Bold>Start WWTT automatically on Windows startup</Bold><LineBreak/>            
+                You can set WWTT to automatically start and track events on Windows startup by setting the according option in the settings dialog.
+            </TextBlock>
+            <TextBlock TextWrapping="Wrap" Margin="0,10,0,0">
+            <Bold>Quick access options</Bold><LineBreak/>            
+                You can register pause and resume work events through the tray icon of the application in the tray section of the Windows task bar by left clicking the icon.
+                You can open the main window, open the settings dialog or exit the application by right clicking the tray icon and selecting the according option.
+            </TextBlock>
+        </StackPanel>
+    </ScrollViewer>
+
+</Window>

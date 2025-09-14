@@ -1,0 +1,22 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:WindowsWorkTimeTracker"
+                    xmlns:tbi="http://www.hardcodet.net/taskbar"
+                    xmlns:viewModel="clr-namespace:WindowsWorkTimeTracker.ViewModel">
+    <tbi:TaskbarIcon x:Key="TaskbarTrayIcon" 
+                     IconSource="/ImageResources/StopWatchIcon.ico"
+                     LeftClickCommand="{Binding OpenTrayMenuCommand}">
+        <tbi:TaskbarIcon.ContextMenu>
+            <ContextMenu>
+                <MenuItem Header="Open window" Command="{Binding OpenMainWindowCommand}"/>
+                <MenuItem Header="Settings" Command="{Binding OpenSettingsWindowCommand}"/>
+                <MenuItem Header="Exit and close application" Command="{Binding ExitApplicationCommand}"/>
+            </ContextMenu>           
+        </tbi:TaskbarIcon.ContextMenu>
+
+        <!-- self-assign a data context (could also be done programmatically) -->
+        <tbi:TaskbarIcon.DataContext>
+            <viewModel:TaskbarTrayIconVM />
+        </tbi:TaskbarIcon.DataContext>
+    </tbi:TaskbarIcon>
+</ResourceDictionary>
